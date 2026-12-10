@@ -4,8 +4,8 @@ function Preview({markdown}){
     const html = marked(markdown)
     const cleanHTML = DOMPurify.sanitize(html)
     return(
-        <div className="p-4 bg-white border rounded-sm">
-            <h2 className="font-semibold text-black text-xl mb-4">Preview</h2>
+        <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-sm min-w-0">
+            <h2 className="text-xl font-bold text-slate-800 mb-4 tracking-wide">Preview</h2>
 
             <div className="prose max-w-none" dangerouslySetInnerHTML={{__html:cleanHTML}} />
         </div>

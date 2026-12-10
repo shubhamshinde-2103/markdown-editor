@@ -87,21 +87,65 @@ function Editor({markdown,setMarkdown}){
         setMarkdown(updatedText); 
         
     }
+
+    const handleLink = ()=>{
+         const textarea = textareaRef.current
+        const start = textarea.selectionStart
+        const end = textarea.selectionEnd
+        const selectedText = markdown.substring(start,end);
+
+        const url = prompt("Enter URL:");
+
+        if(!url){
+            return;
+        }
+
+        const linkText = `[${selectedText}](${url.trim()})`;
+
+        const beforeText = markdown.slice(0,start)
+        const afterText = markdown.slice(end)
+
+        const updatedText = beforeText + linkText + afterText
+        setMarkdown(updatedText)
+    }
+
+    const handleCode = () =>{
+        const textarea = textareaRef.current
+        const start = textarea.selectionStart
+        const end = textarea.selectionEnd
+        const selectedText = markdown.substring(start,end);
+
+        const codeText = "`" + selectedText + "`";
+
+        const beforeText = markdown.slice(0,start)
+        const afterText = markdown.slice(end)
+
+        const updatedText = beforeText + codeText + afterText
+        setMarkdown(updatedText)
+    }
+
     return (
-        <div className="p-4  bg-white border rounded-sm">
-            <h2 className="text-black font-semibold text-xl mb-4">Markdown Input</h2>
-            <button onClick={handleBold}>Bold</button>
-            <button onClick={handleItalic}>Italic</button>
-            <button onClick={()=>{handleHeading(1)}}>Heading 1</button>
-            <button onClick={()=>{handleHeading(2)}}>Heading 2</button>
-            <button onClick={()=>{handleHeading(3)}}>Heading 3</button>
-            <button onClick={handleBulletList}>Bullet List</button>
-            <button onClick={handleNumberList}>Number List</button>
-            <textarea className="bg-white w-full h-64 border rounded-sm p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none transition" placeholder="  Write Something..." 
-                value={markdown}
-                onChange={(event) => setMarkdown(event.target.value)}
-                ref={textareaRef}
-            />
+        <div className="p-4  bg-white border border-slate-200 rounded-sm min-w-0">
+            <h2 className="text-xl font-bold text-slate-800 mb-4 tracking-wide">Markdown Input</h2>
+            <div className="flex flex-wrap gap-2 mb-4">
+            <button className="bg-slate-100 hover:bg-blue-100 text-slate-700 px-3 py-2 rounded-sm text-sm font-medium transition-colors " onClick={handleBold}>Bold</button>
+            <button className="bg-slate-100 hover:bg-blue-100 text-slate-700 px-3 py-2 rounded-sm text-sm font-medium transition-colors" onClick={handleItalic}>Italic</button>
+            <button className="bg-slate-100 hover:bg-blue-100 text-slate-700 px-3 py-2 rounded-sm text-sm font-medium transition-colors " onClick={()=>{handleHeading(1)}}>Heading 1</button>
+            <button className="bg-slate-100 hover:bg-blue-100 text-slate-700 px-3 py-2 rounded-sm text-sm font-medium transition-colors" onClick={()=>{handleHeading(2)}}>Heading 2</button>
+            <button className="bg-slate-100 hover:bg-blue-100 text-slate-700 px-3 py-2 rounded-sm text-sm font-medium transition-colors" onClick={()=>{handleHeading(3)}}>Heading 3</button>
+            <button className="bg-slate-100 hover:bg-blue-100 text-slate-700 px-3 py-2 rounded-sm text-sm font-medium transition-colors" onClick={handleBulletList}>Bullet List</button>
+            <button className="bg-slate-100 hover:bg-blue-100 text-slate-700 px-3 py-2 rounded-sm text-sm font-medium transition-colors" onClick={handleNumberList}>Number List</button>
+            <button className="bg-slate-100 hover:bg-blue-100 text-slate-700 px-3 py-2 rounded-sm text-sm font-medium transition-colors" onClick={handleLink}>Handle Link</button>
+            <button className="bg-slate-100 hover:bg-blue-100 text-slate-700 px-3 py-2 rounded-sm text-sm font-medium transition-colors" onClick={handleCode}>Handle Code</button>
+            </div>
+           <textarea
+             name="markdown"
+             className="bg-white w-full h-64 border rounded-sm p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none transition"
+             placeholder="Write Something..."
+             value={markdown}
+             onChange={(event) => setMarkdown(event.target.value)}
+             ref={textareaRef}
+         />
            
         </div>
     )
