@@ -3,6 +3,15 @@
 
 A responsive Markdown Editor built using React.js and Tailwind CSS. It allows users to write Markdown content, preview the formatted output in real time, and manage their documents easily.
 
+## Live Demo
+
+Try the application here: 
+[Markdown Editor](https://markdown-editor-smoky-kappa.vercel.app)
+
+## Screenshot
+
+![Markdown Editor Screenshot](./public/markdown-editor.png)
+
 ## Features
 
 - **Real-time Preview:** See formatted Markdown output while typing.
